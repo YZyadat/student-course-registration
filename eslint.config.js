@@ -20,5 +20,17 @@ module.exports = [
       "no-var": "error",
       curly: "error"
     }
+  },
+  {
+    files: ["src/app.js"],
+    languageOptions: {
+      globals: {
+        addStudent: "readonly",
+        addCourse: "readonly",
+        getCourses: "readonly",
+        registerStudent: "readonly",
+        getStudentCourses: "readonly"
+      }
+    }
   }
 ];
