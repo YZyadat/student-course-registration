@@ -45,10 +45,27 @@ function getCourses() {
   return courses;
 }
 
+function registerStudent(studentId, courseCode) {
+  let student = findStudent(studentId);
+  if (student === null) {
+    return "Student not found";
+  }
+  let course = findCourse(courseCode);
+  if (course === null) {
+    return "Course not found";
+  }
+  if (student.courses.includes(courseCode)) {
+    return "Student already registered in this course";
+  }
+  student.courses.push(courseCode);
+  return "Registered successfully";
+}
+
 if (typeof module !== "undefined") {
   module.exports = {
     addStudent,
     addCourse,
-    getCourses
+    getCourses,
+    registerStudent
   };
 }
