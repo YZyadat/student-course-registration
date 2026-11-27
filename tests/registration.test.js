@@ -28,6 +28,15 @@ test("add a new course", function () {
   expect(addCourse("CS101", "Programming 1")).toBe("Course added");
 });
 
+test("do not add the same course two times", function () {
+  addCourse("CS101", "Programming 1");
+  expect(addCourse("CS101", "Programming 1")).toBe("Course already exists");
+});
+
+test("do not add a course with empty code", function () {
+  expect(addCourse("", "Programming 1")).toBe("Please enter course code and name");
+});
+
 test("show available courses", function () {
   addCourse("CS101", "Programming 1");
   addCourse("CS102", "Programming 2");
@@ -64,4 +73,8 @@ test("show the courses of a student", function () {
   registerStudent("1", "CS101");
   registerStudent("1", "CS102");
   expect(getStudentCourses("1").length).toBe(2);
+});
+
+test("show no courses for a student that does not exist", function () {
+  expect(getStudentCourses("99").length).toBe(0);
 });
