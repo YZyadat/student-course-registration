@@ -61,11 +61,24 @@ function registerStudent(studentId, courseCode) {
   return "Registered successfully";
 }
 
+function getStudentCourses(studentId) {
+  let student = findStudent(studentId);
+  if (student === null) {
+    return [];
+  }
+  let result = [];
+  for (let i = 0; i < student.courses.length; i++) {
+    result.push(findCourse(student.courses[i]));
+  }
+  return result;
+}
+
 if (typeof module !== "undefined") {
   module.exports = {
     addStudent,
     addCourse,
     getCourses,
-    registerStudent
+    registerStudent,
+    getStudentCourses
   };
 }
