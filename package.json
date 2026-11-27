@@ -1,0 +1,10 @@
+{
+  "name": "student-course-registration",
+  "version": "1.0.0",
+  "description": "A simple student course registration system",
+  "scripts": {
+    "test": "jest",
+    "lint": "eslint ."
+  },
+  "license": "ISC"
+}
