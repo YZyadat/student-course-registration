@@ -23,7 +23,10 @@ document.getElementById("addCourseBtn").addEventListener("click", function () {
   let code = document.getElementById("courseCode").value.trim();
   let name = document.getElementById("courseName").value.trim();
   document.getElementById("courseMessage").textContent = addCourse(code, name);
-  document.getElementById("registerBtn").addEventListener("click", function () {
+  showCourses();
+});
+
+document.getElementById("registerBtn").addEventListener("click", function () {
   let studentId = document.getElementById("registerStudentId").value.trim();
   let courseCode = document.getElementById("registerCourseCode").value.trim();
   document.getElementById("registerMessage").textContent = registerStudent(studentId, courseCode);
@@ -43,9 +46,6 @@ document.getElementById("showBtn").addEventListener("click", function () {
     item.textContent = myCourses[i].code + " - " + myCourses[i].name;
     list.appendChild(item);
   }
-});
-
-showCourses();
 });
 
 showCourses();
