@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Course Registration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Student Course Registration</h1>
+
+  <h2>Add Student</h2>
+  <input id="studentId" placeholder="Student ID">
+  <input id="studentName" placeholder="Student Name">
+  <button id="addStudentBtn">Add Student</button>
+  <p id="studentMessage"></p>
+
+  <h2>Add Course</h2>
+  <input id="courseCode" placeholder="Course Code">
+  <input id="courseName" placeholder="Course Name">
+  <button id="addCourseBtn">Add Course</button>
+  <p id="courseMessage"></p>
+
+  <h2>Available Courses</h2>
+  <ul id="courseList"></ul>
+
+  <h2>Register in a Course</h2>
+  <input id="registerStudentId" placeholder="Student ID">
+  <input id="registerCourseCode" placeholder="Course Code">
+  <button id="registerBtn">Register</button>
+  <p id="registerMessage"></p>
+
+  <h2>Student Courses</h2>
+  <input id="showStudentId" placeholder="Student ID">
+  <button id="showBtn">Show Courses</button>
+  <ul id="studentCourseList"></ul>
+
+  <script src="src/registration.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
