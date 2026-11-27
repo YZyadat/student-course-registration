@@ -73,12 +73,18 @@ function getStudentCourses(studentId) {
   return result;
 }
 
+function clearData() {
+  students = [];
+  courses = [];
+}
+
 if (typeof module !== "undefined") {
   module.exports = {
     addStudent,
     addCourse,
     getCourses,
     registerStudent,
-    getStudentCourses
+    getStudentCourses,
+    clearData
   };
 }

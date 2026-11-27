@@ -3,8 +3,13 @@ const {
   addCourse,
   getCourses,
   registerStudent,
-  getStudentCourses
+  getStudentCourses,
+  clearData
 } = require("../src/registration.js");
+
+beforeEach(function () {
+  clearData();
+});
 
 test("add a new student", function () {
   expect(addStudent("1", "Ahmad")).toBe("Student added");
