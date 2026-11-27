@@ -10,6 +10,15 @@ function findStudent(id) {
   return null;
 }
 
+function findCourse(code) {
+  for (let i = 0; i < courses.length; i++) {
+    if (courses[i].code === code) {
+      return courses[i];
+    }
+  }
+  return null;
+}
+
 function addStudent(id, name) {
   if (id === "" || name === "") {
     return "Please enter student ID and name";
@@ -21,8 +30,25 @@ function addStudent(id, name) {
   return "Student added";
 }
 
+function addCourse(code, name) {
+  if (code === "" || name === "") {
+    return "Please enter course code and name";
+  }
+  if (findCourse(code) !== null) {
+    return "Course already exists";
+  }
+  courses.push({ code: code, name: name });
+  return "Course added";
+}
+
+function getCourses() {
+  return courses;
+}
+
 if (typeof module !== "undefined") {
   module.exports = {
-    addStudent
+    addStudent,
+    addCourse,
+    getCourses
   };
 }
